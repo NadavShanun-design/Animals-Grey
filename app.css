@@ -158,3 +158,71 @@ a{color:inherit;text-decoration:none}
 @keyframes c-armWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
 
 @media (prefers-reduced-motion:reduce){.critter *,.critter-hop{animation:none!important}}
+
+/* ═══════════ CRITTER JAM ═══════════ */
+body.jam-page{height:auto;min-height:100%;display:block}
+.jam{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+.jam-head{margin-bottom:18px}
+.jam-back{display:inline-flex;align-items:center;font-size:13px;font-weight:650;color:var(--ink-2);margin-bottom:14px}
+.jam-back:hover{color:var(--ink)}
+.jam-back:focus-visible,.jam-btn:focus-visible,.jam-mute:focus-visible,.jam-step:focus-visible,.jam-tempo input:focus-visible{
+  outline:3px solid #101113;outline-offset:2px}
+.jam-brand{display:flex;align-items:center;gap:14px}
+.jam-logo{width:42px;height:42px;border-radius:11px;overflow:hidden;background:#fff;box-shadow:var(--shadow);flex-shrink:0}
+.jam-logo img{width:100%;height:100%;object-fit:contain}
+.jam h1{font-size:30px;font-weight:850;letter-spacing:-.03em}
+.jam-lede{color:var(--ink-2);font-size:15px;line-height:1.5;margin-top:4px;max-width:560px}
+.jam-panel,.jam-stage{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px}
+.jam-controls,.jam-presets{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.jam-presets{margin-top:12px}
+.jam-presets-label{font-size:12px;font-weight:750;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.jam-btn{appearance:none;border:1px solid var(--border);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;
+  padding:9px 14px;border-radius:10px;cursor:pointer}
+.jam-btn:hover{border-color:#cfd2d7}
+.jam-play{background:#101113;border-color:#101113;color:#fff;min-width:84px}
+.jam-play[aria-pressed="true"]{background:#3b3e44;border-color:#3b3e44}
+.jam-preset[aria-pressed="true"]{background:#101113;border-color:#101113;color:#fff}
+.jam-tempo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--ink-2);flex:1;min-width:220px}
+.jam-tempo input{flex:1;accent-color:#101113}
+.jam-tempo output{min-width:68px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jam-status{min-height:1.2em;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.jam-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jam-grid{display:grid;grid-template-columns:minmax(228px,260px) repeat(16,minmax(28px,1fr));gap:6px;min-width:780px;align-items:center}
+.jam-corner{height:22px}
+.jam-colhead{text-align:center;font-size:10px;font-weight:750;color:var(--ink-3);padding:2px 0;border-radius:6px}
+.jam-colhead.is-beat{color:var(--ink-2)}
+.jam-colhead.is-now{background:#101113;color:#fff}
+.jam-row{display:contents}
+.jam-who{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 2px}
+.jam-critter-hop{width:52px;height:42px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center}
+.jam-critter-hop .critter{width:52px;pointer-events:none}
+.jam-meta{min-width:0;flex:1}
+.jam-meta b{display:block;font-size:12px;font-weight:750;line-height:1.25}
+.jam-meta span{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.3}
+.jam-mute{appearance:none;border:1px solid var(--border);background:#f7f7f8;color:var(--ink-2);font:inherit;font-size:11px;font-weight:700;
+  padding:5px 8px;border-radius:8px;cursor:pointer;flex-shrink:0}
+.jam-mute[aria-pressed="true"]{background:#101113;border-color:#101113;color:#fff}
+.jam-row.is-muted .jam-who{opacity:.55}
+.jam-step{appearance:none;width:100%;aspect-ratio:1;min-height:28px;border:1px solid var(--border);border-radius:7px;background:#f3f4f6;
+  cursor:pointer;padding:0}
+.jam-step.is-beat{background:#eceef1}
+.jam-step.is-on{background:var(--jam-color);border-color:var(--jam-color)}
+.jam-step.is-now{box-shadow:0 0 0 2px #101113}
+.jam-row.is-muted .jam-step.is-on{opacity:.35}
+.jam-critter-hop.jam-hit{animation:jam-hop .28s ease}
+@keyframes jam-hop{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.jam-note{margin-top:8px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
+@media (max-width:640px){
+  .jam{padding:20px 12px 36px}
+  .jam h1{font-size:24px}
+  .jam-panel,.jam-stage{padding:12px}
+  .jam-grid{grid-template-columns:minmax(156px,168px) repeat(16,32px);min-width:700px}
+  .jam-critter-hop,.jam-critter-hop .critter{width:40px;height:34px}
+  .jam-meta b{font-size:11px}
+  .jam-meta span{font-size:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .jam-critter-hop.jam-hit{animation:none!important}
+}

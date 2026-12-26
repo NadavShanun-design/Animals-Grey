@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critter Jam — Geodo</title>
+<link rel="icon" href="assets/geodo-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="jam-page">
+  <div class="jam">
+    <header class="jam-head">
+      <a class="jam-back" href="index.html">← Hub</a>
+      <div class="jam-brand">
+        <div class="hub-logo jam-logo"><img src="assets/geodo-logo.png" alt="Geo"></div>
+        <div>
+          <h1>Critter Jam</h1>
+          <p class="jam-lede">Six channel critters, one 16-step beat. Tap a square, hit play, and let the band hop.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="jam-panel" aria-label="Transport">
+      <div class="jam-controls">
+        <button type="button" class="jam-btn jam-play" id="jam-play" aria-pressed="false">Play</button>
+        <label class="jam-tempo" for="jam-tempo">
+          <span>Tempo</span>
+          <input id="jam-tempo" type="range" min="60" max="180" step="1" value="112">
+          <output id="jam-tempo-out" for="jam-tempo">112 BPM</output>
+        </label>
+        <button type="button" class="jam-btn" id="jam-clear">Clear</button>
+        <button type="button" class="jam-btn" id="jam-random">Randomize</button>
+        <button type="button" class="jam-btn jam-copy" id="jam-copy">Copy link</button>
+      </div>
+      <div class="jam-presets" role="group" aria-label="Preset beats">
+        <span class="jam-presets-label">Presets</span>
+        <button type="button" class="jam-btn jam-preset" data-preset="parade" aria-pressed="true">Parade</button>
+        <button type="button" class="jam-btn jam-preset" data-preset="bounce" aria-pressed="false">Bounce</button>
+        <button type="button" class="jam-btn jam-preset" data-preset="night" aria-pressed="false">Night shift</button>
+        <button type="button" class="jam-btn jam-preset" data-preset="fullband" aria-pressed="false">Full band</button>
+      </div>
+      <p class="jam-status" id="jam-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="jam-stage" aria-label="16-step sequencer">
+      <div class="jam-scroll">
+        <div class="jam-grid" id="jam-grid"></div>
+      </div>
+    </section>
+
+    <p class="jam-note">Sounds are synthesized in the browser with the Web Audio API. No audio files, no backend.</p>
+  </div>
+
+  <script src="critters.js?v=2"></script>
+  <script src="jam.js?v=1"></script>
+</body>
+</html>
